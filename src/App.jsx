@@ -393,9 +393,14 @@ function ActivityChart({ activity }) {
 // PAGES
 // -----------------------------
 
-function LoginPage({ onLogin }) {
+function LoginPage() {
+  const { login } = useApp();
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
+
+  const handleLogin = () => {
+    login(email || "demo@crfpa.fr", name);
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#F7F7F8] p-4">
@@ -405,17 +410,17 @@ function LoginPage({ onLogin }) {
           <h1 className="text-2xl font-bold">CRFPA Tracker</h1>
           <p className="text-zinc-500 mt-2">Votre compagnon de révision minimaliste.</p>
         </div>
-        
+
         <div className="space-y-4">
-          <Input 
-            icon={User} placeholder="Prénom" 
-            value={name} onChange={e => setName(e.target.value)} 
+          <Input
+            icon={User} placeholder="Prénom"
+            value={name} onChange={e => setName(e.target.value)}
           />
-          <Input 
-            icon={Mail} placeholder="Email (pour la forme)" 
-            value={email} onChange={e => setEmail(e.target.value)} 
+          <Input
+            icon={Mail} placeholder="Email (pour la forme)"
+            value={email} onChange={e => setEmail(e.target.value)}
           />
-          <Button className="w-full py-3" onClick={() => onLogin(email || "demo@crfpa.fr", name)}>
+          <Button className="w-full py-3" onClick={handleLogin}>
             Commencer les révisions
           </Button>
           <p className="text-center text-xs text-zinc-400">
@@ -894,7 +899,7 @@ function Shell() {
     setTimerOpen(true);
   };
 
-  if (!user) return <LoginPage onLogin={(email, name) => useApp().login(email, name)} />;
+  if (!user) return <LoginPage />;
 
   return (
     <div className="min-h-screen bg-[#F7F7F8] text-zinc-900 pb-24 md:pb-8">
