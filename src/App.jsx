@@ -877,7 +877,7 @@ function TimerModal({ open, onClose, themeId }) {
 // -----------------------------
 
 function Shell() {
-  const { user } = useApp();
+  const { user, themes } = useApp();
   const [page, setPage] = useState('dashboard');
   const [params, setParams] = useState({});
   const [timerOpen, setTimerOpen] = useState(false);
