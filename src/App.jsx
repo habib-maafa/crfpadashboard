@@ -49,7 +49,7 @@ const SUBJECTS = [
   { id: "oblig", name: "Droit des obligations" },
   { id: "proc", name: "Procédure civile" },
   { id: "aff", name: "Droit des affaires" }, // Added extras
-  { id: "admin", name: "Droit administratif" },
+  { id: "admin", name: "Droit pénal" },
 ];
 
 const STEPS = [
